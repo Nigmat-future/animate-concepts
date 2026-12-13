@@ -12,7 +12,7 @@ const {pathToFileURL}=require('node:url')
   await seek(12000)
   for(const [mode,n] of [['on',4],['off',1],['absent',0]]){
    await page.click('#'+mode)
-   assert((await frame()).includes('已启动 '+n+' 次'))
+   assert((await frame()).includes(n+' start'))
   }
   await page.click('#on')
   await seek(5500)
