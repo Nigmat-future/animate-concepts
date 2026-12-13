@@ -6,35 +6,25 @@ I built **Animate Concepts** so I could ask Codex a question in any subject and 
 
 **[Try both interactive demos in your browser](https://nigmat-future.github.io/animate-concepts/)** · [Download the offline version](https://github.com/Nigmat-future/animate-concepts/raw/main/skills/animate-concepts/assets/index.html)
 
-## What changes when you switch off an enhancer?
-
-Here’s one of the biology examples. Each vertical mark is a moment when the cell starts copying the same gene into RNA.
-
-```text
-                     Same time window
-Enhancer on      ────│────│────│────│────   4 starts
-Enhancer off     ────│───────────────────   1 start
-No promoter      ────────────────────────   0 starts
-```
-
-In this model, switching off the enhancer changes **how often** transcription starts. The promoter still helps determine **where** it starts. The counts are illustrative.
-
-[Try switching the enhancer off](https://nigmat-future.github.io/animate-concepts/skills/animate-concepts/assets/#promoter) at the end of the animation. Then remove the only promoter and watch the same interval again.
-
 ## How can two distant sites on DNA meet?
 
-```text
-Before folding          As the loop grows
+Watch the orange and green dots. Can you tell which distance is getting shorter?
 
-                               ╭─────╮
-                               │     │
-                               │     │
-──A───────────B──      ──A╯     ╰B──
-```
+[![Cohesin draws chromatin into a loop. The orange and green sites move closer in space while their distance along DNA stays constant.](previews/cohesin.gif)](https://nigmat-future.github.io/animate-concepts/skills/animate-concepts/assets/#cohesin)
 
-Trace the strand from A to B. As a protein complex called cohesin draws the strand into a loop, the two sites get closer in space. The number of DNA bases between them stays the same.
+The yellow line measures the gap in space. Now trace the strand around the loop. As the protein complex cohesin draws more chromatin into the loop, the gap shrinks, but the number of DNA bases between the dots stays the same.
 
-[Drag the timeline to grow the loop](https://nigmat-future.github.io/animate-concepts/skills/animate-concepts/assets/#cohesin) and compare the yellow gap with the path along the strand. Both demos include references and explain what the models leave out.
+[Pause and scrub through the loop forming](https://nigmat-future.github.io/animate-concepts/skills/animate-concepts/assets/#cohesin)
+
+## What changes when you switch off an enhancer?
+
+Watch the yellow ticks at the bottom. Each one marks a time when the cell starts copying the gene into RNA.
+
+[![RNA polymerase starts at the same site four times with the enhancer active and once with it inactive in this illustrative model.](previews/transcription.gif)](https://nigmat-future.github.io/animate-concepts/skills/animate-concepts/assets/#promoter)
+
+When the orange enhancer turns gray, the count drops from four starts to one. The promoter still helps determine **where** transcription begins. In this example, the enhancer changes **how often** it begins. The counts are illustrative.
+
+[Switch the enhancer on and off yourself](https://nigmat-future.github.io/animate-concepts/skills/animate-concepts/assets/#promoter), then try removing the only promoter. Both interactive demos include references and explain what the models leave out.
 
 ## Try it with something you’re studying
 
