@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>看见基因调控 · 动画讲概念</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3eb;color:#152e33;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:860px;margin:auto;padding:24px 18px}header,nav,.bar,.options{display:flex;align-items:center;gap:8px}
+header{justify-content:space-between;border-bottom:1px solid #becac4;padding-bottom:14px;font-weight:700}
+small,footer{font-size:13px;color:#486261}button,a,input{cursor:pointer}button,a{color:inherit}
+button{border:1px solid #b6c7be;background:transparent;font:inherit;font-size:14px;padding:7px 13px;border-radius:8px}
+[aria-pressed=true],#play{background:#155f56;color:white;border-color:#155f56}
+nav{margin:20px 0 12px}h1{font-size:clamp(23px,4vw,34px);line-height:1.3;margin:16px 0 6px}
+p{margin:6px 0 14px}section{background:#0e2530;border-radius:16px;color:#f5fcf9;overflow:hidden}
+svg{width:100%;display:block;background:radial-gradient(ellipse at center,#193b46,transparent 75%)}
+svg text{font-size:18px;font-weight:600;text-anchor:middle}
+#caption{padding:12px 20px;background:#183844;min-height:54px}
+.bar{padding:12px 16px}#play{min-width:65px;background:#99f1d4;color:#102f30}input{flex:1;min-width:30px;accent-color:#84e3cb}output{font:14px monospace}
+.options{margin:16px 0;flex-wrap:wrap}article{border-left:3px solid #168772;padding-left:14px}footer{margin:18px 0}a{margin-right:12px}
+@media(max-width:560px){main{padding:14px 10px}button{padding:7px 9px}svg text{font-size:23px}#caption{min-height:76px;padding:10px 14px}.bar{padding:10px}header small{display:none}}
+</style>
+<main>
+<header>看见基因调控 <small>MOLECULAR BIOLOGY　 /　 01 — 02</small></header>
+<nav><button id="first">01　启动子与增强子</button><button id="second">02　染色质环挤出</button></nav>
+<h1 id="title"></h1><p id="hint"></p>
+<section>
+<svg viewBox="0 0 720 350" role="img" aria-labelledby="title caption" aria-describedby="note">
+<defs>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1" fill="#87bbca" opacity=".17"/></pattern>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#f7d3ff"/><stop offset="1" stop-color="#ae83ff"/></linearGradient>
+</defs>
+<rect width="720" height="350" fill="url(#grid)"/>
+<g id="scene"></g>
+</svg>
+<div id="caption"></div>
+<div class="bar"><button id="play">播放</button><input type="range" aria-label="动画进度" min="0" max="12000" value="0" id="time"><output id="clock"></output><button id="reset">归零</button></div>
+</section>
+<div class="options" id="options"><button id="on">增强子活跃</button><button id="off">增强子未激活</button><button id="absent">移除启动子</button></div>
+<article id="note"></article><footer id="sources"></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), E='#ffb278', P='#77e9d1', RNA='#ffdb73', light='#d3e7ec'
+const label=(x,y,s,c=light)=>`<text x="${x}" y="${y}" fill="${c}">${s}</text>`
+const path=(d,c,w=3,extra='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const dash='stroke-dasharray="5 7"'
+const clamp=x=>Math.min(1,Math.max(0,x))
+const smooth=x=>clamp(x)**2*(3-2*clamp(x))
+let loop,mode='on',ms=0,running=false,last
+function transcription(t){
+ const active=mode!=='off', promoter=mode!=='absent', color=active?E:'#9cabb4'
+ const starts=promoter?(active?[.21,.4,.59,.78]:[.21]):[]
+ const count=starts.filter(s=>s<=t).length
+ let g=label(112,42,'增强子',color)+label(112,70,'Enhancer',color)
+ +label(370,42,promoter?'启动子':'已移除',promoter?P:light)+label(370,70,'Promoter',promoter?P:light)
+ +label(593,48,'已启动 '+count+' 次',RNA)
+ +path('M25 192H695','#688e9f',14)+path('M25 192H695','#c5e2e9',9,'stroke-dasharray="2 7"')
+ +path('M66 192H158',color,21)+path('M324 192H416',promoter?P:'#122c35',21)
+ +path('M422 162V148H490l-10 -9m10 9l-10 9',light,3)
+ +label(441,235,'+1 起始位点')+label(611,235,'基因区段')
+ +label(107,235,active?'激活蛋白结合':'未结合',color)
+ if(active){
+  const y=171-65*(1-smooth(t/.14))
+  for(let i=0;i<3;i++) g+=dot(86+i*26,y-6*(i%2),15,E)+dot(82+i*26,y-5-6*(i%2),5,'#ffe2c7')
+  if(promoter)g+=path('M150 155 Q235 62 333 154',E,3,`stroke-dasharray="4 10" opacity="${smooth(t/.17)}"`)+label(240,111,'促进起始',E)
+ }
+ if(promoter){
+  const f=starts.find(s=>t>=s&&t<s+.16)
+  const u=f===undefined?0:(t-f)/.16
+  const x=u?422+244*u:390, y=177-50*(1-smooth(t/.19))
+  if(u)g+=path(`M${x} 165 q-17 -45 ${-78*u} -34 t${-80*u} -13`,RNA,5)+label(x-39,110,'RNA',RNA)
+  g+=`<g transform="translate(${x} ${y})"><path d="M-31 8Q-46 -22 -17 -29Q5 -48 27 -23Q47 2 24 23H-23Z" fill="url(#metal)"/>${label(0,6,'Pol II','#241d42')}</g>`
+ }
+ g+=label(105,305,'起始记录')+path('M197 298H676','#527483',2)
+ for(const s of starts) if(s<=t)g+=path(`M${197+s*479} 281v34`,RNA,7)
+ g+=dot(197+t*479,298,6,'white')
+ $('caption').textContent=!promoter?'增强子仍有激活蛋白，但这个模型失去了唯一的启动子，转录无法在这里起始。':!active?'启动子仍在。即使增强子未激活，这里也能发生基础转录。':t<.2?'橙色区域结合激活蛋白。紫色的 RNA 聚合酶 II 在启动子附近就位。':t<.94?'看紫色聚合酶从同一个 +1 位点出发。每条黄线记录一次转录起始。':'切换到“增强子未激活”，对照起始记录。次数变了，起点没变。'
+ return g
+}
+const measure=document.createElementNS('http://www.w3.org/2000/svg','path')
+function extrusion(t){
+ const k=smooth((t-.07)/.86)
+ const d=`M340 218 C340 ${218-41*k} ${340-87*k} ${218-32*k} ${340-87*k} ${218-103*k} Q${340-87*k} ${218-181*k} 360 ${218-181*k}`
+ measure.setAttribute('d',d)
+ const len=measure.getTotalLength()
+ // 用同一条曲线的弧长定位两侧标记，保留两位点间的轮廓长度。
+ const x=340-(302-len), gap=720-2*x
+ let g=label(110,41,'空间直线距离')+label(110,72,Math.round(gap/644*100)+'% 初始值',RNA)
+ +label(599,41,'沿链距离')+label(599,72,'保持不变',P)
+ +`<ellipse cx="360" cy="214" rx="48" ry="24" stroke="#9367d5" stroke-width="12" fill="none"/>`
+ for(const flip of [false,true]){
+  g+=`<g transform="${flip?'translate(720 0) scale(-1 1)':''}">`+path('M-4 218H340','#8fbbca',7)+path(d,'#8fbbca',7)
+  for(let a=12;a<670;a+=24){
+   const p=a<len?measure.getPointAtLength(len-a):{x:340-a+len,y:218}
+   g+=dot(p.x,p.y,6,'#d6eef4')+dot(p.x-1,p.y-1,3,'#719bae')
+  }
+  g+='</g>'
+ }
+ g+=path('M312 214 A48 24 0 0 0 408 214','url(#metal)',12)+dot(352,238,9,'#f5d3ff')+dot(368,238,9,'#f5d3ff')
+ +label(360,270,'Cohesin','#e3c9ff')
+ +path(`M${x} 218V182H${720-x}V218`,RNA,2,dash)
+ +dot(x,218,12,E)+dot(720-x,218,12,P)
+ +label(Math.max(62,Math.min(232,x)),268,'增强子',E)+label(Math.min(658,Math.max(488,720-x)),268,'启动子',P)
+ +path('M40 312H680','#7899a7',4)+dot(58,312,10,E)+dot(662,312,10,P)
+ +`<rect x="221" y="292" width="278" height="40" fill="#112d38" rx="12"/>`+label(360,319,'同一段序列 · 拉直看')
+ $('caption').textContent=t<.17?'先看底部的序列图。橙点和绿点相隔很远，紫色环标出 cohesin 的位置。':t<.83?'沿着白色小珠看，两侧的染色质进入环内。环越来越大，黄色虚线却越来越短。':'两个位点在空间中靠近了。沿染色质走，仍要绕完整个环，序列距离没有缩短。'
+ return g
+}
+function render(){
+ $('scene').innerHTML=(loop?extrusion:transcription)(ms/12000)
+ $('clock').textContent=(ms/1000).toFixed(1)+' / 12 s'
+ $('time').value=ms
+ $('play').textContent=running?'暂停':ms>=12000?'重播':'播放'
+}
+function tick(now){
+ if(running){
+  ms=Math.min(12000,ms+Math.max(0,now-last))
+  if(ms===12000)running=false
+  render()
+ }
+ last=now
+ requestAnimationFrame(tick)
+}
+function select(){
+ loop=location.hash==='#cohesin'
+ $('first').setAttribute('aria-pressed',!loop)
+ $('second').setAttribute('aria-pressed',loop)
+ $('options').style.display=loop?'none':'flex'
+ $('title').textContent=loop?'隔得很远，怎么又靠近了？':'转录从哪里开始？多久启动一次？'
+ $('hint').textContent=loop?'盯住橙点和绿点，比较黄色虚线和沿链路径。':'看 +1 标记，再切换下方条件，比较同一时间窗内的黄线数量。'
+ $('note').innerHTML=loop?'<b>环挤出 · Loop extrusion</b><p>Cohesin 是环状蛋白复合体。它在 NIPBL 等因子协助下利用 ATP 水解驱动环挤出。图中变大的是染色质环，紫色蛋白环大小保持不变。</p>这里选取两个恰好靠近环基部的位点。空间接近可能有助于调控，但不能单凭距离判断转录是否增强。小鼠胚胎干细胞中，急性去除 cohesin 后，多数增强子与启动子的相互作用短期内仍可维持。':'<b>启动子 Promoter</b> 是转录起始位点附近的一段 DNA，帮助转录机器组装和定位。+1 是被转录的第一个核苷酸。<p><b>增强子 Enhancer</b> 也是一段 DNA。它结合特定调控蛋白后，能提高靶启动子的转录活性，即使两者沿 DNA 相隔很远。这里用更频繁的起始表示这种作用。</p>试着移除唯一的启动子。只留下活跃的增强子，这个基因还能从原位开始转录吗？'
+ $('sources').innerHTML=loop?'二维对称示意，百分比仅表示图上距离。小珠是等距标记，省略分子穿线细节。<br><a href="https://doi.org/10.1126/science.aaz3418">Davidson 等，Science</a><a href="https://pubmed.ncbi.nlm.nih.gov/36471071/">Hsieh 等，Nature Genetics</a>':'单启动子模型。次数、时间和位置均为示意，虚线代表调控关系。<br><a href="https://www.genome.gov/genetics-glossary/Promoter">NHGRI · Promoter</a><a href="https://www.nature.com/articles/s41588-026-02676-x">增强子与转录爆发频率</a>'
+ ms=0
+ running=!matchMedia('(prefers-reduced-motion: reduce)').matches
+ last=performance.now()
+ render()
+}
+for(const id of ['on','off','absent']){
+ $(id).setAttribute('aria-pressed',mode===id)
+ $(id).onclick=()=>{
+  $(mode).setAttribute('aria-pressed',false)
+  mode=id
+  $(id).setAttribute('aria-pressed',true)
+  render()
+ }
+}
+$('first').onclick=()=>location.hash='promoter'
+$('second').onclick=()=>location.hash='cohesin'
+window.onhashchange=select
+$('play').onclick=()=>{
+ if(ms===12000)ms=0
+ running=!running
+ last=performance.now()
+ render()
+}
+$('reset').onclick=()=>{ms=0;running=false;render()}
+$('time').oninput=e=>{running=false;ms=+e.target.value;render()}
+document.onvisibilitychange=()=>{if(document.hidden){running=false;render()}}
+select()
+requestAnimationFrame(tick)
+</script>
+</html>

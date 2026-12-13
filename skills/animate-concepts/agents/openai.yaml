@@ -1,0 +1,4 @@
+interface:
+  display_name: "动画讲概念"
+  short_description: "学习和复习时，优先用可暂停、可对照的动画解释抽象概念，再配简短说明"
+  default_prompt: "用 $animate-concepts 演示启动子和增强子有什么区别。"
