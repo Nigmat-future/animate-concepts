@@ -4,7 +4,15 @@ I’d read a paragraph, understand every word, then close the book and realize I
 
 I built **Animate Concepts** so I could ask Codex a question in any subject and get an animation I could pause, rewind, and experiment with. A short explanation helps me put what I’ve seen into words.
 
-**[Try both interactive demos in your browser](https://nigmat-future.github.io/animate-concepts/)** · [Download the offline version](https://github.com/Nigmat-future/animate-concepts/raw/main/skills/animate-concepts/assets/index.html)
+**[Mathematics](https://nigmat-future.github.io/animate-concepts/riemann/)** · **[Biology](https://nigmat-future.github.io/animate-concepts/)** · [Download the biology demos](https://github.com/Nigmat-future/animate-concepts/raw/main/skills/animate-concepts/assets/index.html)
+
+## What do the zeros of the zeta function have to do with primes?
+
+[![The red curve follows the blue jumps more closely as the animation adds up to 80 conjugate pairs of zeta zeros.](previews/riemann.gif)](https://nigmat-future.github.io/animate-concepts/riemann/)
+
+The blue curve tracks fluctuations in a weighted count of primes and prime powers. Each pair of zeros adds a wave to the red curve. Watch what happens near the jumps as more waves come in.
+
+[Explore the Riemann hypothesis](https://nigmat-future.github.io/animate-concepts/riemann/) · [Watch the 88-second video](https://nigmat-future.github.io/animate-concepts/riemann/Riemann.mp4)
 
 ## How can two distant sites on DNA meet?
 
