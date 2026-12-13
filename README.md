@@ -12,7 +12,7 @@ I built **Animate Concepts** so I could ask Codex a question in any subject and 
 
 The blue curve tracks fluctuations in a weighted count of primes and prime powers. Each pair of zeros adds a wave to the red curve. Watch what happens near the jumps as more waves come in.
 
-[Explore the Riemann hypothesis](https://nigmat-future.github.io/animate-concepts/riemann/) · [Watch the 88-second video](https://nigmat-future.github.io/animate-concepts/riemann/Riemann.mp4)
+[Explore the Riemann hypothesis](https://nigmat-future.github.io/animate-concepts/riemann/) · [Watch with English narration](https://nigmat-future.github.io/animate-concepts/riemann/Riemann-narrated.mp4) · [Silent version](https://nigmat-future.github.io/animate-concepts/riemann/Riemann.mp4)
 
 ## How can two distant sites on DNA meet?
 
